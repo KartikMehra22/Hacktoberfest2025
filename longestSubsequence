@@ -1,0 +1,11 @@
+class Solution:
+    def longestSubsequence(self, nums: List[int]) -> int:
+        d= nums  
+        t = 0
+        for num in d:
+            t ^= num
+        if t != 0:
+            return len(d)
+        if all(num == 0 for num in d):
+            return 0
+        return len(d) - 1
